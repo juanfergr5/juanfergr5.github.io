@@ -3,878 +3,749 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Juanfer · SimRacing Dev, Design & GTLS</title>
-<meta name="description" content="Juanfer Design & Programming — Creador del portal web Gran Turismo Latam Series, GTLS Bot v2.2 con IA y telemetría LFS InSim, y Manager de Unleashed Club Racing.">
-<meta name="theme-color" content="#05060A">
-<meta property="og:title" content="Juanfer · SimRacing Dev, Design & GTLS">
-<meta property="og:description" content="Desarrollo Web Full-Stack (PHP/MySQL), Bots de Discord con IA (Node.js/Gemini) y Telemetría en vivo para Live for Speed.">
+<title>Juanfer · Design, Programming &amp; SimRacing</title>
+<meta name="description" content="Juanfer Design & Programming — Desarrollador Full-Stack (PHP/MySQL), creador de GT Latam Series, GTLS Bot v2.2 con IA Gemini y Manager de Unleashed Club Racing.">
+<meta name="theme-color" content="#03050a">
+<meta property="og:title" content="Juanfer · Design, Programming & SimRacing">
+<meta property="og:description" content="Portafolio técnico de Juanfer: Portal Web GTLS, Bots de Discord con IA, Telemetría LFS InSim y Formación Académica.">
 <link rel="icon" type="image/png" href="https://gtlatamseries.alwaysdata.net/imagenes/GTLS_Logo-removebg-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 /* ==========================================================================
-   1. VARIABLES — Paleta GTLS (Cian Eléctrico + Azul + Rojo Racing)
+   1. VARIABLES Y TEMA (OSCURO / CLARO LIQUID GLASS)
    ========================================================================== */
+@property --nav-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+@keyframes nav-spin { to { --nav-angle: 360deg; } }
+
 :root {
-  --bg:            #05060A;
-  --surface:       #0A0D14;
-  --surface-2:     #0F141F;
-  --border:        rgba(255,255,255,0.08);
-  --border-strong: rgba(255,255,255,0.16);
+  --bg:           #03050a;
+  --surface:      rgba(12, 17, 29, 0.62);
+  --surface-2:    rgba(255, 255, 255, 0.04);
+  --nav-bg:       rgba(5, 8, 16, 0.85);
+  --border:       rgba(0, 234, 255, 0.16);
+  --border-soft:  rgba(255, 255, 255, 0.08);
 
-  --text:          #E8ECF2;
-  --text-muted:    #8A93A3;
-  --text-dim:      #5A6272;
+  --text:         #f1f5f9;
+  --text-muted:   #94a3b8;
+  --text-dim:     #64748b;
 
-  --accent:        #00EAFF;
-  --accent-rgb:    0, 234, 255;
-  --blue:          #0088FF;
-  --blue-rgb:      0, 136, 255;
-  --red:           #FF003C;
-  --red-rgb:       255, 0, 60;
-  --gold:          #FFCF00;
-  --gold-rgb:      255, 207, 0;
-  --live:          #00FF73;
-  --blue-soft:     #7CC4FF;
+  --accent:       #00eaff;
+  --blue:         #0088ff;
+  --red:          #ff003c;
+  --gold:         #ffcf00;
+  --green:        #00ff73;
 
-  --radius-lg:     20px;
-  --radius-md:     14px;
-  --radius-sm:     10px;
+  --dot-color:    rgba(0, 234, 255, 0.08);
+  --shadow:       inset 0 1px 0 rgba(255,255,255,0.16), 0 24px 54px rgba(0,0,0,0.55);
 
-  --font-display:  "Space Grotesk", system-ui, sans-serif;
-  --font-body:     "Inter", system-ui, sans-serif;
-  --font-mono:     "JetBrains Mono", ui-monospace, monospace;
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+  --ease:         cubic-bezier(.2, .8, .2, 1);
+}
 
-  --maxw:          780px;
-  --ease:          cubic-bezier(.2,.8,.2,1);
+body.light-mode {
+  --bg:           #eef2f8;
+  --surface:      rgba(255, 255, 255, 0.82);
+  --surface-2:    rgba(15, 23, 42, 0.04);
+  --nav-bg:       rgba(255, 255, 255, 0.92);
+  --border:       rgba(0, 119, 170, 0.22);
+  --border-soft:  rgba(15, 23, 42, 0.09);
+
+  --text:         #0f172a;
+  --text-muted:   #475569;
+  --text-dim:     #64748b;
+
+  --accent:       #0077aa;
+  --green:        #16a34a;
+  --dot-color:    rgba(15, 23, 42, 0.07);
+  --shadow:       inset 0 1px 0 rgba(255,255,255,0.95), 0 18px 40px rgba(15,23,42,0.09);
 }
 
 /* ==========================================================================
-   2. BASE
+   2. BASE Y FONDO LIQUID GLASS
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--dot-color) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
   color: var(--text);
-  font: 400 15px/1.6 var(--font-body);
+  font: 400 15px/1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  transition: background-color .35s, color .35s;
 }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 svg { flex-shrink: 0; }
-::selection { background: rgba(var(--accent-rgb), .3); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+::selection { background: rgba(0, 234, 255, 0.28); }
+
+.ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.orb {
+  position: absolute; border-radius: 50%; filter: blur(95px);
+  opacity: .38; mix-blend-mode: screen;
+}
+.orb--1 { width: 46vmax; height: 46vmax; left: -14vmax; top: -18vmax; background: radial-gradient(circle, rgba(0,136,255,0.72), transparent 62%); }
+.orb--2 { width: 38vmax; height: 38vmax; right: -12vmax; top: 22vh; background: radial-gradient(circle, rgba(0,234,255,0.45), transparent 62%); }
+.orb--3 { width: 34vmax; height: 34vmax; left: 30vw; bottom: -18vmax; background: radial-gradient(circle, rgba(255,0,60,0.22), transparent 65%); }
+body.light-mode .orb { opacity: .16; mix-blend-mode: normal; }
 
 /* ==========================================================================
-   3. FONDO VIVO — Aurora cian/azul + grilla en perspectiva + líneas de velocidad
+   3. NAVBAR CÁPSULA FLOTANTE (ESTILO GTLS V5)
    ========================================================================== */
-.bg {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
-  background: radial-gradient(ellipse 120% 80% at 50% -10%, #071326 0%, var(--bg) 60%);
-}
-.bg__grid {
-  position: absolute; left: -50%; right: -50%; bottom: -10%; height: 70%;
-  background-image:
-    linear-gradient(rgba(var(--blue-rgb), .24) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(var(--blue-rgb), .24) 1px, transparent 1px);
-  background-size: 56px 56px;
-  transform: perspective(500px) rotateX(62deg);
-  transform-origin: 50% 100%;
-  mask-image: linear-gradient(transparent 0%, #000 55%, transparent 100%);
-  -webkit-mask-image: linear-gradient(transparent 0%, #000 55%, transparent 100%);
-  opacity: .55;
-  animation: gridMove 4s linear infinite;
-}
-@keyframes gridMove { to { background-position: 0 56px; } }
-
-.bg__grid-top {
-  position: absolute; inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 60% 45% at 50% 0%, #000 20%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 60% 45% at 50% 0%, #000 20%, transparent 100%);
-}
-
-.bg__glow {
-  position: absolute; border-radius: 50%; filter: blur(65px); will-change: transform;
-}
-.bg__glow--1 {
-  width: 720px; height: 520px; left: 50%; top: -260px; margin-left: -360px;
-  background: radial-gradient(circle, rgba(var(--blue-rgb), .55), transparent 65%);
-  animation: aurora1 16s ease-in-out infinite alternate;
-}
-.bg__glow--2 {
-  width: 520px; height: 520px; right: -180px; top: 30%;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), .25), transparent 65%);
-  animation: aurora2 22s ease-in-out infinite alternate;
-}
-.bg__glow--3 {
-  width: 460px; height: 460px; left: -200px; top: 62%;
-  background: radial-gradient(circle, rgba(var(--red-rgb), .14), transparent 65%);
-  animation: aurora2 26s ease-in-out infinite alternate-reverse;
-}
-@keyframes aurora1 {
-  0%   { transform: translate(-80px, 0) scale(1); }
-  100% { transform: translate(90px, 40px) scale(1.15); }
-}
-@keyframes aurora2 {
-  0%   { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(-60px, -80px) scale(1.2); }
-}
-
-.bg__streaks span {
-  position: absolute; left: 0; height: 1px; width: 220px; border-radius: 1px;
-  background: linear-gradient(90deg, transparent, rgba(var(--blue-rgb), .9), rgba(var(--accent-rgb), 1));
-  box-shadow: 0 0 8px rgba(var(--accent-rgb), .75);
-  opacity: 0;
-  animation: streak 7s linear infinite;
-}
-.bg__streaks span:nth-child(1) { top: 14%; animation-delay: 0s;   animation-duration: 6s; }
-.bg__streaks span:nth-child(2) { top: 31%; animation-delay: 2.2s; animation-duration: 8s;   width: 160px; }
-.bg__streaks span:nth-child(3) { top: 47%; animation-delay: 4.1s; animation-duration: 5.5s; }
-.bg__streaks span:nth-child(4) { top: 63%; animation-delay: 1.3s; animation-duration: 9s;   width: 280px; }
-.bg__streaks span:nth-child(5) { top: 78%; animation-delay: 5.6s; animation-duration: 7s;   width: 140px; }
-.bg__streaks span:nth-child(6) { top: 90%; animation-delay: 3.3s; animation-duration: 6.5s; }
-@keyframes streak {
-  0%   { transform: translateX(-300px); opacity: 0; }
-  10%  { opacity: .7; }
-  60%  { opacity: .5; }
-  100% { transform: translateX(110vw); opacity: 0; }
-}
-
-.bg__vignette {
-  position: absolute; inset: 0;
-  background: radial-gradient(ellipse 70% 80% at 50% 45%, transparent 45%, rgba(5,6,10,.55) 100%);
-}
-
-/* ==========================================================================
-   4. LAYOUT
-   ========================================================================== */
-.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 56px 16px 32px; }
-section { margin-top: 56px; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-.section-head h2 {
-  margin: 0; font: 600 13px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase;
-  color: var(--text-muted);
-}
-.section-head h2 span { color: var(--accent); margin-right: 8px; }
-.section-head p { margin: 0; font-size: 13px; color: var(--text-dim); }
-
-/* ==========================================================================
-   5. TARJETA BASE — Liquid Glass + Spotlight
-   ========================================================================== */
-.card {
-  position: relative;
-  background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 40%), var(--surface);
+.nav-wrap { position: sticky; top: 0; z-index: 100; padding: 16px 20px; }
+.nav {
+  max-width: 1160px; margin: 0 auto; padding: 10px 18px 10px 24px;
+  background: var(--nav-bg); border-radius: 999px;
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform .4s var(--ease), border-color .3s, background-color .3s;
+  backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  position: relative;
 }
-.card::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), .09), transparent 45%);
-  transition: opacity .35s;
-}
-.card::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), .6), transparent 50%);
+.nav::before {
+  content: ''; position: absolute; inset: -1.5px; border-radius: inherit; padding: 1.5px;
+  background: conic-gradient(from var(--nav-angle), transparent 235deg, rgba(0,136,255,0.7) 295deg, var(--accent) 338deg, transparent 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  transition: opacity .35s;
+  -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: nav-spin 5s linear infinite; pointer-events: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .card:hover::before, .card:hover::after { opacity: 1; }
-  .card.is-link:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font: 900 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: 1px;
 }
+.brand__tag {
+  font: 700 11px/1 var(--font-mono); padding: 4px 8px; border-radius: 999px;
+  background: rgba(0, 234, 255, 0.12); color: var(--accent); border: 1px solid var(--border);
+}
+.nav__links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+.nav__links a {
+  padding: 7px 14px; border-radius: 999px;
+  font: 700 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .8px;
+  color: var(--text-muted); transition: .2s;
+}
+.nav__links a:hover { color: var(--accent); background: rgba(0, 234, 255, 0.08); }
+.nav__actions { display: flex; align-items: center; gap: 8px; }
+.btn-theme {
+  width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border-soft);
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+  display: grid; place-items: center; font-size: 16px; transition: .2s;
+}
+.btn-theme:hover { border-color: var(--accent); color: var(--accent); }
+.btn-nav-cta {
+  padding: 9px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--blue), var(--accent));
+  color: #021218; font: 900 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: .8px;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn-nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,234,255,0.4); }
 
 /* ==========================================================================
-   6. HERO
+   4. CONTENEDOR Y SUPERFICIES LIQUID GLASS
    ========================================================================== */
-.hero { padding: 32px; display: grid; gap: 24px; }
-.hero__top { display: flex; align-items: center; gap: 20px; }
-.avatar { position: relative; width: 88px; height: 88px; flex-shrink: 0; border-radius: 50%; }
-.avatar__ring {
-  position: absolute; inset: -4px; border-radius: 50%;
-  background: conic-gradient(from 0deg, rgba(var(--accent-rgb), 0), rgba(var(--accent-rgb), .95), rgba(var(--blue-rgb), .6) 40%, rgba(var(--accent-rgb), 0));
-  animation: spin 5s linear infinite;
-}
-.avatar__ring::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--surface); }
-.avatar__img, .avatar__fallback {
-  position: absolute; inset: 2px; border-radius: 50%; object-fit: cover; z-index: 1;
-  border: 1px solid var(--border-strong); width: calc(100% - 4px); height: calc(100% - 4px);
-}
-.avatar__fallback {
-  display: grid; place-items: center; font: 700 28px var(--font-display); color: var(--accent);
-  background: radial-gradient(circle at 30% 25%, #0e2438, #07090d);
-}
-@keyframes spin { to { transform: rotate(360deg); } }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 20px 20px 64px; }
+section { margin-top: 76px; }
 
-.hero h1 { margin: 0; font: 700 clamp(32px, 6vw, 44px)/1 var(--font-display); letter-spacing: -.03em; }
-.hero h1 .accent { color: var(--accent); }
-.hero__role { margin: 8px 0 0; font: 500 13px/1.4 var(--font-mono); color: var(--text-muted); }
-
-.status {
-  display: inline-flex; align-items: center; gap: 8px; margin-top: 12px;
-  padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; color: #CFF7E6;
-  background: rgba(0, 255, 115, .08); border: 1px solid rgba(0, 255, 115, .24);
+.glass {
+  background: var(--surface);
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 45%, rgba(0,136,255,0.05));
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  box-shadow: var(--shadow);
 }
-.status__dot { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--live); }
-.status__dot::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--live);
-  animation: ping 1.8s var(--ease) infinite;
+body.light-mode .glass {
+  background-image: linear-gradient(145deg, rgba(255,255,255,0.92), rgba(240,246,255,0.74));
 }
-@keyframes ping { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
 
-.hero__bio { margin: 0; color: var(--text-muted); font-size: 15.5px; max-width: 62ch; }
-.hero__bio strong { color: var(--text); font-weight: 600; }
+.sec-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  margin-bottom: 24px; border-left: 4px solid var(--accent); padding-left: 16px;
+}
+.sec-head__kicker { font: 700 12px/1 var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 1.5px; }
+.sec-head h2 { margin: 4px 0 0; font: 900 clamp(26px, 4vw, 34px)/1.05 var(--font-display); text-transform: uppercase; letter-spacing: .5px; }
+.sec-head p { margin: 0; color: var(--text-muted); font-size: 14px; }
 
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+/* ==========================================================================
+   5. HERO ASIMÉTRICO + TARJETA DE TELEMETRÍA PERSONAL
+   ========================================================================== */
+.hero {
+  display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 28px; align-items: stretch;
+  margin-top: 12px;
+}
+.hero__main { padding: 38px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.hero__badge {
+  display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+  padding: 6px 14px; border-radius: 999px; font: 700 12px/1 var(--font-mono);
+  background: rgba(0, 255, 115, 0.1); color: var(--green); border: 1px solid rgba(0, 255, 115, 0.3);
+}
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+.hero h1 {
+  margin: 0; font: 900 clamp(38px, 6vw, 58px)/0.98 var(--font-display); text-transform: uppercase; letter-spacing: -0.5px;
+}
+.hero h1 span {
+  background: linear-gradient(120deg, var(--accent), var(--blue));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero__lead { margin: 0; font-size: 16px; color: var(--text-muted); max-width: 56ch; }
+.hero__lead strong { color: var(--text); }
+
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
-  border-radius: 12px; font: 600 14px var(--font-body); cursor: pointer; border: 1px solid transparent;
-  transition: transform .25s var(--ease), box-shadow .25s, background-color .25s, border-color .25s;
+  display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 14px;
+  font: 800 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .8px;
+  transition: transform .22s var(--ease), box-shadow .22s, border-color .22s; cursor: pointer;
 }
-.btn--primary { background: var(--accent); color: #021318; }
-.btn--primary:hover { transform: translateY(-1px); box-shadow: 0 8px 28px -6px rgba(var(--accent-rgb), .55); }
-.btn--ghost { background: var(--surface-2); border-color: var(--border); color: var(--text); }
-.btn--ghost:hover { border-color: var(--border-strong); transform: translateY(-1px); }
-.btn svg { width: 16px; height: 16px; transition: transform .25s var(--ease); }
-.btn:hover svg.arrow { transform: translateX(3px); }
-
-.socials { display: flex; gap: 6px; margin-left: auto; }
-.icon-btn {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px;
-  color: var(--text-muted); background: transparent; border: 1px solid var(--border);
-  transition: color .2s, border-color .2s, background-color .2s, transform .25s var(--ease);
+.btn--primary {
+  background: linear-gradient(135deg, var(--blue), var(--accent)); color: #021218;
+  box-shadow: 0 10px 26px rgba(0, 136, 255, 0.3);
 }
-.icon-btn svg { width: 18px; height: 18px; }
-.icon-btn:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-2); transform: translateY(-2px); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0, 234, 255, 0.45); }
+.btn--outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.btn--outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-/* ==========================================================================
-   7. PROYECTOS — Bento Grid
-   ========================================================================== */
-.bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
-.project { padding: 24px; display: flex; flex-direction: column; gap: 14px; min-height: 230px; }
-.project--wide { grid-column: span 6; }
-.project--half { grid-column: span 3; }
-.project--third { grid-column: span 2; min-height: 0; }
-
-.project__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.project__logo {
-  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px;
-  background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent);
+/* Ficha derecha (ID Card Racing / Dev) */
+.id-card { padding: 28px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; }
+.id-card::after {
+  content: '#05'; position: absolute; right: 16px; top: 8px;
+  font: 900 72px/1 var(--font-display); color: rgba(0, 234, 255, 0.06); pointer-events: none;
 }
-.project__logo svg { width: 22px; height: 22px; }
-.badge {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
-  font: 500 11px/1.4 var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
-  color: var(--text-muted); border: 1px solid var(--border); background: rgba(255,255,255,.02);
+.id-card__top { display: flex; align-items: center; gap: 16px; }
+.avatar-box {
+  width: 78px; height: 78px; border-radius: 20px; overflow: hidden; flex-shrink: 0;
+  border: 2px solid var(--accent); background: linear-gradient(135deg, #0b192c, #04070e);
+  display: grid; place-items: center; font: 900 28px var(--font-display); color: var(--accent);
+  box-shadow: 0 0 24px rgba(0, 234, 255, 0.25);
 }
-.badge--gold { color: var(--gold); border-color: rgba(var(--gold-rgb), .32); background: rgba(var(--gold-rgb), .07); }
-.badge--live { color: #ff809b; border-color: rgba(var(--red-rgb), .35); background: rgba(var(--red-rgb), .08); }
-.badge--live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--red); box-shadow: 0 0 8px var(--red); }
+.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.id-card__name { font: 900 22px/1.1 var(--font-display); text-transform: uppercase; margin: 0; }
+.id-card__sub { font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); margin: 4px 0 0; }
 
-.project h3 { margin: 0; font: 600 21px/1.2 var(--font-display); letter-spacing: -.01em; }
-.project h3 small { display: block; margin-top: 4px; font: 500 12.5px var(--font-mono); color: var(--text-dim); letter-spacing: 0; }
-.project p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
-
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
-.tag {
-  padding: 3px 9px; border-radius: 7px; font: 500 11.5px var(--font-mono);
-  color: #A8B3C4; background: var(--surface-2); border: 1px solid var(--border);
+.specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+.spec {
+  padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border-soft);
 }
-.project__links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 6px; }
-.chip-link {
-  display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 12px; border-radius: 10px;
-  font-size: 13px; font-weight: 500; color: var(--text); background: var(--surface-2); border: 1px solid var(--border);
-  transition: border-color .2s, background-color .2s, color .2s;
-}
-.chip-link svg { width: 15px; height: 15px; }
-.chip-link:hover { border-color: rgba(var(--accent-rgb), .45); color: var(--accent); }
-
-.arrow-corner { width: 18px; height: 18px; color: var(--text-dim); transition: transform .3s var(--ease), color .3s; }
-.is-link:hover .arrow-corner { transform: translate(3px, -3px); color: var(--accent); }
-
-.mini { padding: 18px; display: flex; flex-direction: column; gap: 6px; }
-.mini__top { display: flex; align-items: center; justify-content: space-between; }
-.mini h4 { margin: 4px 0 0; font: 600 15px var(--font-display); }
-.mini p { margin: 0; font-size: 13px; color: var(--text-dim); }
-button.card { font: inherit; color: inherit; text-align: left; cursor: pointer; width: 100%; }
+.spec span { display: block; font: 700 10.5px/1 var(--font-mono); color: var(--text-dim); text-transform: uppercase; letter-spacing: .8px; }
+.spec strong { display: block; margin-top: 6px; font: 800 16px/1.1 var(--font-display); color: var(--text); }
+.spec strong.c-accent { color: var(--accent); }
+.spec strong.c-gold { color: var(--gold); }
 
 /* ==========================================================================
-   7b. MODAL — Stack Técnico & Arquitectura
+   6. PROYECTOS DESTACADOS (TARJETAS EDITORIALES)
    ========================================================================== */
-.modal {
-  width: min(640px, calc(100% - 32px)); max-height: min(86vh, 900px); padding: 0; margin: auto;
-  color: var(--text); background: var(--surface); border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg); box-shadow: 0 30px 80px -20px rgba(0,0,0,.85), 0 0 0 1px rgba(var(--accent-rgb), .12);
-  overflow: hidden;
+.projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.proj-card {
+  padding: 28px; display: flex; flex-direction: column; gap: 16px;
+  border-top: 3px solid var(--accent); transition: transform .25s var(--ease), border-color .25s;
 }
-.modal[open] { animation: modalIn .35s var(--ease); }
-.modal::backdrop { background: rgba(3, 4, 8, .72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-@keyframes modalIn { from { opacity: 0; transform: translateY(14px) scale(.98); } }
-.modal__inner { max-height: inherit; overflow-y: auto; padding: 26px; overscroll-behavior: contain; }
-.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 8px; }
-.modal__head h3 { margin: 12px 0 4px; font: 700 26px/1.1 var(--font-display); letter-spacing: -.02em; }
-.modal__head p { margin: 0; color: var(--text-muted); font-size: 14px; }
-.modal__close {
-  display: grid; place-items: center; width: 38px; height: 38px; flex-shrink: 0; border-radius: 10px; cursor: pointer;
-  color: var(--text-muted); background: var(--surface-2); border: 1px solid var(--border);
-  transition: color .2s, border-color .2s, transform .25s var(--ease);
-}
-.modal__close svg { width: 18px; height: 18px; }
-.modal__close:hover { color: var(--text); border-color: var(--border-strong); transform: rotate(90deg); }
-.modal__label {
-  display: flex; align-items: center; gap: 8px; margin: 24px 0 10px;
-  font: 600 12px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted);
-}
-.modal__label em {
-  font-style: normal; padding: 1px 7px; border-radius: 6px; font-size: 11px; letter-spacing: 0;
-  color: var(--accent); background: rgba(var(--accent-rgb), .1); border: 1px solid rgba(var(--accent-rgb), .28);
-}
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span {
-  padding: 5px 10px; border-radius: 8px; font-size: 13px; color: #C9D1DE;
-  background: var(--surface-2); border: 1px solid var(--border);
-  transition: border-color .2s, color .2s, background-color .2s;
-}
-.chips span:hover { color: #fff; border-color: rgba(var(--accent-rgb), .5); background: rgba(var(--accent-rgb), .08); }
+.proj-card:hover { transform: translateY(-4px); }
+.proj-card.red { border-top-color: var(--red); }
+.proj-card.gold { border-top-color: var(--gold); }
+.proj-card.green { border-top-color: var(--green); }
 
-.roles { list-style: none; margin: 0; padding: 0 0 0 18px; position: relative; display: grid; gap: 14px; }
-.roles::before {
-  content: ""; position: absolute; left: 4px; top: 6px; bottom: 6px; width: 1px;
-  background: linear-gradient(var(--accent), rgba(var(--blue-rgb), .08));
+.proj-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.proj-pill {
+  font: 700 11px/1 var(--font-mono); padding: 5px 11px; border-radius: 999px; text-transform: uppercase;
+  background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--accent);
 }
-.roles li { position: relative; }
-.roles li::before {
-  content: ""; position: absolute; left: -18px; top: 6px; width: 9px; height: 9px; border-radius: 50%;
-  background: var(--bg); border: 2px solid var(--accent); box-shadow: 0 0 10px rgba(var(--accent-rgb), .6);
+.proj-card h3 { margin: 0; font: 900 24px/1.1 var(--font-display); text-transform: uppercase; }
+.proj-card p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+.proj-tags span {
+  font: 500 11.5px/1 var(--font-mono); padding: 5px 10px; border-radius: 8px;
+  background: var(--surface-2); border: 1px solid var(--border-soft); color: var(--text-muted);
 }
-.roles strong { display: block; font: 600 14.5px/1.3 var(--font-display); color: var(--text); }
-.roles p { margin: 3px 0 0; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+.proj-links { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; border-top: 1px solid var(--border-soft); }
+.proj-link {
+  font: 800 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: .7px;
+  color: var(--accent); display: inline-flex; align-items: center; gap: 6px;
+}
+.proj-link:hover { text-decoration: underline; }
 
 /* ==========================================================================
-   8. SERVICIOS
+   7. ESTUDIOS Y FORMACIÓN (ESTILO JUANFER.PHP)
    ========================================================================== */
-.services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.service { padding: 20px; }
-.service__icon {
-  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; margin-bottom: 14px;
-  color: var(--accent); background: rgba(var(--accent-rgb), .08); border: 1px solid rgba(var(--accent-rgb), .18);
+.edu-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+.edu-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.edu-item {
+  padding: 18px 20px; border-radius: 16px; background: var(--surface-2);
+  border: 1px solid var(--border-soft); border-left: 4px solid var(--accent);
 }
-.service__icon svg { width: 18px; height: 18px; }
-.service h3 { margin: 0 0 6px; font: 600 15.5px var(--font-display); }
-.service p { margin: 0; font-size: 13.5px; color: var(--text-muted); line-height: 1.55; }
+.edu-item.gold { border-left-color: var(--gold); }
+.edu-item.blue { border-left-color: var(--blue); }
+.edu-meta {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+  font: 700 11.5px/1 var(--font-mono); color: var(--accent); margin-bottom: 8px;
+}
+.edu-item.gold .edu-meta { color: var(--gold); }
+.edu-item h3 { margin: 0 0 6px; font: 800 19px/1.2 var(--font-display); text-transform: uppercase; }
+.edu-item p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+/* Barras de dominio técnico */
+.skills-list { display: flex; flex-direction: column; gap: 14px; }
+.skill-row__head {
+  display: flex; justify-content: space-between; font: 700 13px/1 var(--font-display);
+  text-transform: uppercase; letter-spacing: .5px; margin-bottom: 7px;
+}
+.skill-row__head span:last-child { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.skill-bar { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border-soft); }
+.skill-bar i {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, var(--blue), var(--accent));
+}
 
 /* ==========================================================================
-   8b. EVOLUCIÓN DEL PROYECTO — Timeline desplegable
+   8. STACK INTERACTIVO CON PESTAÑAS
    ========================================================================== */
-.story { padding: 28px; }
-.story__intro { margin: 0 0 22px; font-size: 16px; color: var(--text-muted); }
-.story__intro strong { color: var(--text); }
-.story__body {
-  position: relative; max-height: 360px; overflow: hidden;
-  transition: max-height .7s var(--ease);
-  -webkit-mask-image: linear-gradient(#000 60%, transparent);
-          mask-image: linear-gradient(#000 60%, transparent);
+.stack-panel { padding: 28px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+.tab-btn {
+  padding: 9px 18px; border-radius: 999px; border: 1px solid var(--border-soft);
+  background: var(--surface-2); color: var(--text-muted); cursor: pointer;
+  font: 800 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: .8px; transition: .2s;
 }
-.story.is-open .story__body { -webkit-mask-image: none; mask-image: none; }
-
-.timeline { list-style: none; margin: 0; padding: 0 0 0 26px; position: relative; display: grid; gap: 26px; }
-.timeline::before {
-  content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px;
-  background: linear-gradient(var(--blue), rgba(var(--blue-rgb), .25) 70%, var(--accent));
+.tab-btn.active, .tab-btn:hover {
+  background: rgba(0, 234, 255, 0.14); border-color: var(--accent); color: var(--accent);
 }
-.timeline li { position: relative; }
-.timeline li::before {
-  content: ""; position: absolute; left: -26px; top: 4px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--surface); border: 2px solid var(--blue); box-shadow: 0 0 0 4px rgba(var(--blue-rgb), .14);
+.tab-content { display: none; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.tab-content.active { display: grid; }
+.stack-item {
+  padding: 18px; border-radius: 16px; background: var(--surface-2); border: 1px solid var(--border-soft);
 }
-.timeline__now::before { border-color: var(--accent) !important; box-shadow: 0 0 0 4px rgba(var(--accent-rgb), .15), 0 0 16px rgba(var(--accent-rgb), .6) !important; }
-.timeline__date {
-  display: inline-block; padding: 2px 8px; border-radius: 6px; font: 600 11.5px var(--font-mono);
-  color: var(--blue-soft); background: rgba(var(--blue-rgb), .12); border: 1px solid rgba(var(--blue-rgb), .28);
-}
-.timeline__now .timeline__date { color: var(--accent); background: rgba(var(--accent-rgb), .08); border-color: rgba(var(--accent-rgb), .3); }
-.timeline h3 { margin: 8px 0 6px; font: 600 18px/1.25 var(--font-display); }
-.timeline p { margin: 0 0 10px; color: var(--text-muted); font-size: 14.5px; line-height: 1.7; }
-.timeline p:last-child { margin-bottom: 0; }
-.timeline strong { color: var(--text); font-weight: 600; }
-.timeline blockquote {
-  margin: 14px 0 0; padding: 14px 16px; border-radius: 12px; font: 500 15px/1.5 var(--font-display); color: var(--text);
-  background: linear-gradient(90deg, rgba(var(--accent-rgb), .08), rgba(var(--blue-rgb), .06));
-  border: 1px solid rgba(var(--accent-rgb), .2);
-}
-.story__toggle {
-  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 44px; margin-top: 18px;
-  border-radius: 12px; cursor: pointer; font: 600 14px var(--font-body); color: var(--text);
-  background: rgba(var(--blue-rgb), .12); border: 1px solid rgba(var(--blue-rgb), .32);
-  transition: background-color .25s, border-color .25s;
-}
-.story__toggle:hover { background: rgba(var(--blue-rgb), .2); border-color: rgba(var(--accent-rgb), .55); }
-.story__toggle svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
-.story.is-open .story__toggle svg { transform: rotate(180deg); }
+.stack-item strong { display: block; font: 800 16px/1.2 var(--font-display); text-transform: uppercase; color: var(--text); margin-bottom: 6px; }
+.stack-item p { margin: 0; font-size: 13.5px; color: var(--text-muted); }
 
 /* ==========================================================================
-   9. LINKS
+   9. CONTACTO Y FOOTER
    ========================================================================== */
-.links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.link-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: var(--radius-md); }
-.link-row__icon {
-  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
-  background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
-  transition: color .25s, border-color .25s, background-color .25s;
+.contact-box {
+  padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
-.link-row__icon svg { width: 19px; height: 19px; }
-.link-row__text { min-width: 0; flex: 1; }
-.link-row__text strong { display: block; font: 600 14.5px var(--font-display); }
-.link-row__text span { display: block; font: 500 12px var(--font-mono); color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.link-row:hover .link-row__icon { color: var(--brand, var(--accent)); border-color: var(--brand, var(--accent)); background: color-mix(in srgb, var(--brand, var(--accent)) 10%, transparent); }
+.contact-box h3 { margin: 0 0 6px; font: 900 28px/1.1 var(--font-display); text-transform: uppercase; }
+.contact-box p { margin: 0; color: var(--text-muted); max-width: 52ch; }
+.social-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 12px;
+  background: var(--surface-2); border: 1px solid var(--border-soft);
+  font: 700 13px/1 var(--font-display); text-transform: uppercase; letter-spacing: .6px;
+  transition: .2s;
+}
+.social-pill:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
-/* ==========================================================================
-   10. FOOTER & ANIMACIONES
-   ========================================================================== */
 footer {
-  margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border-soft);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
   font-size: 13px; color: var(--text-dim);
 }
 footer .mono { font-family: var(--font-mono); font-size: 12px; }
-.to-top {
-  display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px;
-  background: transparent; border: 1px solid var(--border); color: var(--text-muted);
-  font: 500 12.5px var(--font-body); cursor: pointer; transition: color .2s, border-color .2s;
-}
-.to-top svg { width: 14px; height: 14px; transition: transform .25s var(--ease); }
-.to-top:hover { color: var(--text); border-color: var(--border-strong); }
-.to-top:hover svg { transform: translateY(-2px); }
 
-.reveal {
-  opacity: 0; transform: translateY(18px);
-  transition: opacity .7s var(--ease), transform .7s var(--ease);
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
+/* Animación sutil de entrada */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
-.no-js .reveal { opacity: 1; transform: none; }
 
-@media (max-width: 680px) {
-  .wrap { padding-top: 24px; }
-  section { margin-top: 44px; }
-  .hero { padding: 22px; gap: 20px; }
-  .hero__top { align-items: flex-start; gap: 16px; }
-  .avatar { width: 68px; height: 68px; }
-  .socials { margin-left: 0; width: 100%; }
-  .hero__actions .btn { flex: 1; justify-content: center; }
-  .bento { grid-template-columns: 1fr 1fr; }
-  .project--wide, .project--half { grid-column: span 2; min-height: 0; }
-  .project--third { grid-column: span 1; }
-  .project--third:last-child { grid-column: span 2; }
-  .services { grid-template-columns: 1fr; }
-  .links { grid-template-columns: 1fr; }
-  .section-head p { display: none; }
+/* Responsive */
+@media (max-width: 920px) {
+  .hero, .edu-grid, .projects-grid { grid-template-columns: 1fr; }
+  .tab-content.active { grid-template-columns: 1fr; }
+  .nav__links { display: none; }
 }
-@media (max-width: 380px) { .hero__top { flex-direction: column; } }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .reveal { opacity: 1; transform: none; }
+@media (max-width: 540px) {
+  .hero__main, .id-card, .edu-card, .stack-panel, .contact-box { padding: 22px; }
+  .specs-grid { grid-template-columns: 1fr; }
 }
 </style>
 </head>
+<body>
 
-<body class="no-js">
-<script>document.body.classList.remove('no-js');</script>
-
-<!-- Fondo animado -->
-<div class="bg" aria-hidden="true">
-  <div class="bg__grid-top"></div>
-  <div class="bg__glow bg__glow--1"></div>
-  <div class="bg__glow bg__glow--2"></div>
-  <div class="bg__glow bg__glow--3"></div>
-  <div class="bg__grid"></div>
-  <div class="bg__streaks"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-  <div class="bg__vignette"></div>
+<div class="ambient" aria-hidden="true">
+  <span class="orb orb--1"></span>
+  <span class="orb orb--2"></span>
+  <span class="orb orb--3"></span>
 </div>
 
-<!-- Sprite de íconos SVG -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-ur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
-    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
-    <symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
-    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
-    <symbol id="i-brush" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-    <symbol id="i-discord" viewBox="0 0 24 24" fill="currentColor"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.6.2 2.9.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/></symbol>
-    <symbol id="i-youtube" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></symbol>
-    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
-  </defs>
-</svg>
+<!-- NAVBAR CÁPSULA -->
+<div class="nav-wrap">
+  <nav class="nav">
+    <a href="#top" class="brand">
+      Juanfer <span class="brand__tag">DEV · #05</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#estudios">Estudios</a></li>
+      <li><a href="#stack">Arquitectura</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav__actions">
+      <button type="button" class="btn-theme" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar tema">☀️</button>
+      <a class="btn-nav-cta" data-link="gtlsWeb" target="_blank" rel="noopener">Portal GTLS ↗</a>
+    </div>
+  </nav>
+</div>
 
 <main class="wrap" id="top">
 
-  <!-- ===================================================================
-       HERO
-       =================================================================== -->
-  <header class="card hero reveal" data-spot>
-    <div class="hero__top">
-      <div class="avatar">
-        <div class="avatar__ring"></div>
-        <!-- Cambia la ruta de tu foto aquí si quieres usar una local -->
-        <img class="avatar__img" src="avatar.jpg" alt="Avatar de Juanfer"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'avatar__fallback',textContent:'JF'}))">
+  <!-- HERO -->
+  <header class="hero reveal">
+    <div class="glass hero__main">
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        <span class="hero__badge"><span class="pulse"></span>Juanfer Design &amp; Programming · En activo</span>
+        <h1>Diseño, Código y <span>SimRacing</span></h1>
+        <p class="hero__lead">
+          Soy <strong>Juanfer</strong> (<strong>mrjuanfer</strong>). Desarrollo sistemas web completos en <strong>PHP y MySQL</strong>, bots inteligentes en <strong>Node.js con Google Gemini</strong> y herramientas de telemetría en tiempo real para <strong>Live for Speed</strong>, además de dirigir a <strong>Unleashed Club Racing</strong>.
+        </p>
       </div>
-      <div>
-        <h1>Juan<span class="accent">fer</span></h1>
-        <p class="hero__role">Full-Stack Dev · Bot &amp; IA Creator · Piloto #5</p>
-        <span class="status"><span class="status__dot"></span>Juanfer Design &amp; Programming · Activo</span>
+      <div class="hero__cta">
+        <a href="#proyectos" class="btn btn--primary">Ver Proyectos</a>
+        <a href="#estudios" class="btn btn--outline">Formación y Estudios</a>
       </div>
     </div>
 
-    <p class="hero__bio">
-      Diseño y programo el ecosistema completo de <strong>Gran Turismo Latam Series (GTLS)</strong>:
-      portal web en <strong>PHP/MySQL</strong> con estética <strong>Liquid Glass</strong>, bot oficial en <strong>Node.js con IA Gemini</strong>,
-      telemetría en vivo por <strong>LFS InSim</strong> y dirección de la escudería <strong>Unleashed Club Racing</strong>.
-    </p>
+    <!-- Ficha Técnica Personal -->
+    <aside class="glass id-card">
+      <div class="id-card__top">
+        <div class="avatar-box">
+          <img src="avatar.jpg" alt="Juanfer" onerror="this.remove(); this.parentElement.textContent='JF';">
+        </div>
+        <div>
+          <h2 class="id-card__name">Juanfer Johnson</h2>
+          <p class="id-card__sub">Full-Stack Dev · IA &amp; InSim<br>Unleashed Club Racing #05</p>
+        </div>
+      </div>
 
-    <div class="hero__actions">
-      <a class="btn btn--primary" data-link="gtlsWeb" target="_blank" rel="noopener">
-        Ver Portal GTLS <svg class="arrow"><use href="#i-arrow"/></svg>
-      </a>
-      <a class="btn btn--ghost" href="#proyectos">Explorar proyectos</a>
-      <nav class="socials" aria-label="Redes">
-        <a class="icon-btn" data-link="gtlsWeb"   target="_blank" rel="noopener" aria-label="Web GTLS"><svg><use href="#i-globe"/></svg></a>
-        <a class="icon-btn" data-link="github"    target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
-        <a class="icon-btn" data-link="discord"   target="_blank" rel="noopener" aria-label="Discord"><svg><use href="#i-discord"/></svg></a>
-        <a class="icon-btn" data-link="youtube"   target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>
-        <a class="icon-btn" data-link="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
-      </nav>
-    </div>
+      <div class="specs-grid">
+        <div class="spec">
+          <span>Proyecto Principal</span>
+          <strong class="c-accent">GTLS v5 "Mónaco"</strong>
+        </div>
+        <div class="spec">
+          <span>Bot &amp; Motor IA</span>
+          <strong class="c-gold">GTLS Bot v2.2</strong>
+        </div>
+        <div class="spec">
+          <span>Infraestructura</span>
+          <strong>AlwaysData / GitHub</strong>
+        </div>
+        <div class="spec">
+          <span>En Pista</span>
+          <strong>Manager &amp; Piloto #5</strong>
+        </div>
+      </div>
+    </aside>
   </header>
 
-  <!-- ===================================================================
-       01 · PROYECTOS (BENTO GRID)
-       =================================================================== -->
-  <section id="proyectos">
-    <div class="section-head reveal">
-      <h2><span>01</span>Proyectos</h2>
-      <p>Ecosistema desarrollado de principio a fin</p>
+  <!-- 01 · PROYECTOS -->
+  <section id="proyectos" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-head__kicker">01 // Ecosistema construido</div>
+        <h2>Proyectos Destacados</h2>
+      </div>
+      <p>Plataformas y herramientas en producción</p>
     </div>
 
-    <div class="bento">
-      <!-- Portal Web GTLS -->
-      <article class="card project project--half reveal" data-spot>
-        <div class="project__head">
-          <div class="project__logo"><svg><use href="#i-globe"/></svg></div>
-          <span class="badge badge--gold">★ Proyecto Principal</span>
+    <div class="projects-grid">
+      <article class="glass proj-card">
+        <div class="proj-card__top">
+          <span class="proj-pill">Web Full-Stack</span>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--gold);">★ Principal</span>
         </div>
-        <h3>Portal Web GTLS <small>v5 "Mónaco" · PHP &amp; MySQL</small></h3>
-        <p>Plataforma oficial de Gran Turismo Latam Series con interfaz Liquid Glass, perfiles de pilotos y equipos, mercado de fichajes, Salón de la Fama y Centro de Control FIA modular con seguridad 2FA y CSRF.</p>
-        <div class="project__links">
-          <a class="chip-link" data-link="gtlsWeb" target="_blank" rel="noopener"><svg><use href="#i-globe"/></svg>Visitar Web</a>
-          <a class="chip-link" data-link="liveTiming" target="_blank" rel="noopener"><svg><use href="#i-gauge"/></svg>Live Timing</a>
+        <h3>Portal Oficial GT Latam Series</h3>
+        <p>
+          Web completa del campeonato con diseño <strong>Liquid Glass</strong>, modo claro/oscuro, perfiles de pilotos y escuderías, mercado de fichajes, Salón de la Fama y Centro de Control FIA modular con seguridad <strong>CSRF</strong> y verificación <strong>2FA por MD de Discord</strong>.
+        </p>
+        <div class="proj-tags">
+          <span>PHP 8</span><span>MySQL</span><span>Liquid Glass UI</span><span>2FA + CSRF</span><span>Respaldos SQL</span>
         </div>
-      </article>
-
-      <!-- GTLS Bot v2.2 -->
-      <article class="card project project--half reveal" data-spot>
-        <div class="project__head">
-          <div class="project__logo"><svg><use href="#i-bot"/></svg></div>
-          <span class="badge badge--live">En línea · v2.2</span>
-        </div>
-        <h3>GTLS Bot &amp; Motor IA <small>Node.js · Gemini AI · LFS InSim</small></h3>
-        <p>Bot oficial de Discord conectado en tiempo real a MySQL, la web y el servidor de Live for Speed. Incluye asistente con IA, buzón FIA por MD, check-in interactivo, niveles de Paddock y puente API con el panel admin.</p>
-        <div class="tags">
-          <span class="tag">Discord.js</span><span class="tag">Gemini AI</span>
-          <span class="tag">LFS InSim</span><span class="tag">Express API</span><span class="tag">Socket.io</span>
+        <div class="proj-links">
+          <a class="proj-link" data-link="gtlsWeb" target="_blank" rel="noopener">Abrir Portal Web ↗</a>
         </div>
       </article>
 
-      <!-- Mini 1: Unleashed Club Racing -->
-      <a class="card mini project--third is-link reveal" data-link="unleashed" target="_blank" rel="noopener" data-spot>
-        <div class="mini__top"><span class="badge">Escudería</span><svg class="arrow-corner"><use href="#i-arrow-ur"/></svg></div>
-        <h4>Unleashed Club Racing</h4>
-        <p>Manager &amp; Piloto Titular #5</p>
-      </a>
+      <article class="glass proj-card red">
+        <div class="proj-card__top">
+          <span class="proj-pill" style="color:var(--red);">Node.js + IA</span>
+          <span style="font-family:var(--font-mono); font-size:12px; color:var(--green);">● v2.2 En línea</span>
+        </div>
+        <h3>GTLS Bot, Motor IA &amp; Telemetría</h3>
+        <p>
+          Bot de Discord conectado en vivo a MySQL, a la web y al simulador <strong>Live for Speed (InSim)</strong>. Cuenta con asistente impulsado por <strong>Google Gemini</strong>, buzón FIA por MD, check-in interactivo, crónicas con IA, niveles de Paddock y puente API con el panel web.
+        </p>
+        <div class="proj-tags">
+          <span>Discord.js v14</span><span>Gemini AI</span><span>LFS InSim TCP</span><span>Express API</span><span>Socket.io</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" data-link="liveTiming" target="_blank" rel="noopener">Ver Live Timing ↗</a>
+        </div>
+      </article>
 
-      <!-- Mini 2: Live Timing -->
-      <a class="card mini project--third is-link reveal" data-link="liveTiming" target="_blank" rel="noopener" data-spot>
-        <div class="mini__top"><span class="badge">Telemetría</span><svg class="arrow-corner"><use href="#i-arrow-ur"/></svg></div>
-        <h4>Live Timing LFS</h4>
-        <p>Mapa en vivo &amp; tiempos InSim</p>
-      </a>
+      <article class="glass proj-card green">
+        <div class="proj-card__top">
+          <span class="proj-pill" style="color:var(--green);">Escudería Oficial</span>
+        </div>
+        <h3>Unleashed Club Racing</h3>
+        <p>
+          Dirección deportiva, identidad visual y gestión de plantilla dentro de Gran Turismo Latam Series. Participación activa como Manager y Piloto Titular con el dorsal <strong>#05</strong>.
+        </p>
+        <div class="proj-tags">
+          <span>Gestión de Equipo</span><span>Branding</span><span>Piloto #05</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" data-link="unleashed" target="_blank" rel="noopener">Perfil de Escudería ↗</a>
+        </div>
+      </article>
 
-      <!-- Mini 3: Modal de Arquitectura -->
-      <button type="button" class="card mini project--third is-link reveal" data-open="arquitectura" data-spot>
-        <div class="mini__top"><span class="badge badge--gold">Full-Stack</span><svg class="arrow-corner"><use href="#i-plus"/></svg></div>
-        <h4>Stack &amp; Módulos</h4>
-        <p>Ver arquitectura completa</p>
-      </button>
+      <article class="glass proj-card gold">
+        <div class="proj-card__top">
+          <span class="proj-pill" style="color:var(--gold);">Monitoreo &amp; Ops</span>
+        </div>
+        <h3>Centro de Mando &amp; Panel Bot</h3>
+        <p>
+          Dashboard web dedicado para supervisar el estado en vivo de <code>bot.js</code>, registrar caídas y reinicios en MySQL, refrescar el caché de la IA al instante y responder mensajes directos de usuarios desde el navegador.
+        </p>
+        <div class="proj-tags">
+          <span>Webhooks</span><span>Logs de Caídas</span><span>Bandeja MD</span><span>API REST</span>
+        </div>
+        <div class="proj-links">
+          <a class="proj-link" href="#stack">Ver Arquitectura →</a>
+        </div>
+      </article>
     </div>
   </section>
 
-  <!-- ===================================================================
-       02 · QUÉ HAGO
-       =================================================================== -->
-  <section id="servicios">
-    <div class="section-head reveal">
-      <h2><span>02</span>Qué hago</h2>
-      <p>Diseño, programación e infraestructura SimRacing</p>
-    </div>
-    <div class="services">
-      <div class="card service reveal" data-spot>
-        <div class="service__icon"><svg><use href="#i-code"/></svg></div>
-        <h3>Desarrollo Web Full-Stack</h3>
-        <p>Portales dinámicos en PHP y MySQL, paneles administrativos modulares, seguridad CSRF/2FA y respaldos automáticos.</p>
+  <!-- 02 · ESTUDIOS Y FORMACIÓN (ESTILO JUANFER.PHP) -->
+  <section id="estudios" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-head__kicker">02 // Preparación académica y técnica</div>
+        <h2>Estudios &amp; Formación</h2>
       </div>
-      <div class="card service reveal" data-spot>
-        <div class="service__icon"><svg><use href="#i-bot"/></svg></div>
-        <h3>Bots de Discord &amp; IA</h3>
-        <p>Bots en Node.js integrados con Google Gemini, telemetría InSim en vivo, APIs internas y automatización de ligas.</p>
-      </div>
-      <div class="card service reveal" data-spot>
-        <div class="service__icon"><svg><use href="#i-brush"/></svg></div>
-        <h3>Diseño UI/UX &amp; Branding</h3>
-        <p>Interfaces modernas estilo Liquid Glass con modo claro/oscuro, identidad de escuderías y recursos visuales para ligas.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       03 · EVOLUCIÓN DEL ECOSISTEMA (TIMELINE DESPLEGABLE)
-       =================================================================== -->
-  <section id="historia">
-    <div class="section-head reveal">
-      <h2><span>03</span>Mi recorrido</h2>
-      <p>De una idea a un ecosistema conectado</p>
+      <p>Base académica combinada con desarrollo real</p>
     </div>
 
-    <article class="card story reveal" data-spot>
-      <p class="story__intro">
-        ¡Hola! Soy <strong>Juanfer</strong> (<strong>mrjuanfer</strong> / <strong>Juanfer Johnson #5</strong>).
-        Detrás de <strong>Juanfer Design &amp; Programming</strong>, construyo herramientas web y automatizaciones pensadas para llevar el SimRacing latinoamericano a un nivel profesional.
-      </p>
+    <div class="edu-grid">
+      <!-- Columna izquierda: Trayectoria educativa (edita los textos entre comentarios con tus datos exactos) -->
+      <div class="glass edu-card">
+        <div class="edu-item">
+          <div class="edu-meta">
+            <span>🎓 FORMACIÓN ACADÉMICA</span>
+            <span>EN CURSO</span>
+          </div>
+          <!-- Edita aquí el nombre de tu carrera / preparatoria / universidad -->
+          <h3>Ingeniería / Sistemas Computacionales</h3>
+          <p>Formación enfocada en lógica de programación, estructuras de datos, bases de datos relacionales, redes y arquitectura de software aplicada a proyectos reales.</p>
+        </div>
 
-      <div class="story__body" id="story-body">
-        <ol class="timeline">
-          <li>
-            <span class="timeline__date">Fase 1</span>
-            <h3>Nacimiento del Portal GT Latam Series</h3>
-            <p>Todo comenzó con la necesidad de centralizar los datos de la liga: pilotos, escuderías, calendario, resultados y clasificación. Desarrollé la base en <strong>PHP y MySQL</strong> alojada en AlwaysData para que cada piloto tuviera su ficha oficial y estadísticas actualizadas en la web.</p>
-          </li>
-          <li>
-            <span class="timeline__date">Fase 2</span>
-            <h3>Identidad Visual Liquid Glass (v5 "Mónaco")</h3>
-            <p>Rediseñé la interfaz del portal y del panel administrativo bajo una estética <strong>Liquid Glass</strong> con soporte completo de modo oscuro y modo claro, navegación cápsula con borde luminoso giratorio y modales interactivos sin depender de plantillas genéricas.</p>
-          </li>
-          <li>
-            <span class="timeline__date">Fase 3</span>
-            <h3>GTLS Bot, Telemetría InSim e Inteligencia Artificial</h3>
-            <p>Construí <strong>bot.js</strong> en Node.js para conectar Discord directamente con la base de datos y con el servidor de <strong>Live for Speed (InSim)</strong>. Agregué Live Timing en tiempo real, avisos de vuelta rápida, sistema de licencias/XP del Paddock, check-in interactivo y un asistente impulsado por <strong>Google Gemini</strong> que lee la BD y la web en vivo.</p>
-          </li>
-          <li class="timeline__now">
-            <span class="timeline__date">Actualidad</span>
-            <h3>Arquitectura Modular, Seguridad FIA y Unleashed Club Racing</h3>
-            <p>Hoy el sistema cuenta con un <strong>Centro de Control FIA modular</strong> dividido en paneles independientes, protección <strong>CSRF</strong>, verificación <strong>2FA mediante códigos enviados por MD de Discord</strong>, monitoreo en vivo del bot desde la web y registro automático de fichajes.</p>
-            <p>En pista, represento y dirijo a <strong>Unleashed Club Racing</strong> como Manager y Piloto Titular <strong>#5</strong>.</p>
-            <blockquote>Combinando código, diseño y pasión por el automovilismo en cada vuelta.</blockquote>
-          </li>
-        </ol>
+        <div class="edu-item blue">
+          <div class="edu-meta">
+            <span>💻 ESPECIALIZACIÓN PRÁCTICA</span>
+            <span>FULL-STACK &amp; IA</span>
+          </div>
+          <h3>Desarrollo Web, APIs &amp; Automatización</h3>
+          <p>Aprendizaje continuo mediante despliegue en producción: servidores PHP/MySQL, servicios Node.js en Linux (AlwaysData), integración de modelos de Inteligencia Artificial y seguridad web (CSRF/2FA).</p>
+        </div>
+
+        <div class="edu-item gold">
+          <div class="edu-meta">
+            <span>🎨 DISEÑO DIGITAL</span>
+            <span>UI / UX &amp; BRANDING</span>
+          </div>
+          <h3>Diseño de Interfaces &amp; Identidad Visual</h3>
+          <p>Creación de sistemas de diseño modernos (Liquid Glass, modo claro/oscuro, animaciones CSS puras) e identidad gráfica para ligas y escuderías de SimRacing.</p>
+        </div>
       </div>
 
-      <button type="button" class="story__toggle" aria-expanded="false" aria-controls="story-body">
-        <span>Leer recorrido completo</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-      </button>
-    </article>
-  </section>
-
-  <!-- ===================================================================
-       04 · ENLACES Y CONTACTO
-       =================================================================== -->
-  <section id="contacto">
-    <div class="section-head reveal">
-      <h2><span>04</span>Enlaces &amp; contacto</h2>
-      <p>Proyectos y canales oficiales</p>
-    </div>
-    <div class="links">
-      <a class="card link-row is-link reveal" data-link="gtlsWeb" target="_blank" rel="noopener" style="--brand:#00EAFF" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-globe"/></svg></span>
-        <span class="link-row__text"><strong>Portal Oficial GTLS</strong><span>gtlatamseries.alwaysdata.net</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <a class="card link-row is-link reveal" data-link="unleashed" target="_blank" rel="noopener" style="--brand:#00FF73" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-shield"/></svg></span>
-        <span class="link-row__text"><strong>Unleashed Club Racing</strong><span>Perfil oficial de escudería</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <a class="card link-row is-link reveal" data-link="discord" target="_blank" rel="noopener" style="--brand:#5865F2" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-discord"/></svg></span>
-        <span class="link-row__text"><strong>Discord</strong><span>mrjuanfer · Comunidad GTLS</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <a class="card link-row is-link reveal" data-link="github" target="_blank" rel="noopener" style="--brand:#E8ECF2" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-github"/></svg></span>
-        <span class="link-row__text"><strong>GitHub</strong><span>Repositorios y código</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <a class="card link-row is-link reveal" data-link="youtube" target="_blank" rel="noopener" style="--brand:#FF3B3B" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-youtube"/></svg></span>
-        <span class="link-row__text"><strong>YouTube</strong><span>Carreras y contenido</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-      <a class="card link-row is-link reveal" data-link="email" style="--brand:var(--accent)" data-spot>
-        <span class="link-row__icon"><svg><use href="#i-mail"/></svg></span>
-        <span class="link-row__text"><strong>Email</strong><span data-text="emailLabel">Escríbeme</span></span>
-        <svg class="arrow-corner"><use href="#i-arrow-ur"/></svg>
-      </a>
-    </div>
-  </section>
-
-  <!-- ===================================================================
-       MODAL — Stack Técnico & Arquitectura construida
-       =================================================================== -->
-  <dialog class="modal" id="arquitectura" aria-labelledby="arq-title">
-    <div class="modal__inner">
-      <div class="modal__head">
+      <!-- Columna derecha: Nivel de dominio técnico -->
+      <div class="glass edu-card">
         <div>
-          <span class="badge badge--gold">Arquitectura Full-Stack</span>
-          <h3 id="arq-title">Stack &amp; Módulos Construidos</h3>
-          <p>Todo el ecosistema técnico detrás de Gran Turismo Latam Series.</p>
+          <div class="sec-head__kicker" style="margin-bottom:6px;">Habilidades aplicadas</div>
+          <h3 style="margin:0; font:900 22px/1.1 var(--font-display); text-transform:uppercase;">Dominio Técnico</h3>
         </div>
-        <button type="button" class="modal__close" data-close aria-label="Cerrar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
 
-      <h4 class="modal__label">Sistemas Principales <em>5</em></h4>
-      <ul class="roles">
-        <li><strong>Centro de Control FIA Modular</strong>
-          <p>Panel administrativo separado en módulos (pilotos, equipos, resultados, qualy, sanciones, Salón de la Fama y panel del bot) con respaldos SQL UTF8MB4 automáticos.</p></li>
-        <li><strong>Seguridad Web + Verificación 2FA por Discord</strong>
-          <p>Protección CSRF en acciones destructivas (`POST`) y códigos temporales de 6 dígitos enviados al MD de Discord del administrador para operaciones críticas.</p></li>
-        <li><strong>Puente API Web ↔ Bot (Express + cURL)</strong>
-          <p>Comunicación bidireccional para monitoreo en vivo del bot, refresco manual de memoria de la IA, notificaciones de sanciones/resultados y respuestas de MD desde la web.</p></li>
-        <li><strong>Motor de IA Conversacional (Gemini)</strong>
-          <p>Asistente integrado en canales y mensajes directos con contexto en vivo de MySQL, plantillas de equipos (titulares y reservas), reglamento y lectura de páginas web.</p></li>
-        <li><strong>Telemetría LFS InSim + WebSockets</strong>
-          <p>Conexión TCP directa con Live for Speed para Live Timing en la web, trazado de mapa del circuito, detección de vueltas rápidas y comandos de radio/SOS a pista.</p></li>
-      </ul>
-
-      <h4 class="modal__label">Tecnologías &amp; Herramientas <em>12</em></h4>
-      <div class="chips">
-        <span>PHP 8</span><span>MySQL</span><span>Node.js</span><span>Discord.js v14</span>
-        <span>Google Gemini AI</span><span>Express.js</span><span>Socket.io</span><span>LFS InSim TCP</span>
-        <span>HTML5 / CSS3</span><span>Liquid Glass UI</span><span>JavaScript ES6</span><span>AlwaysData</span>
+        <div class="skills-list">
+          <div>
+            <div class="skill-row__head"><span>HTML5 · CSS3 · Liquid Glass UI</span><span>95%</span></div>
+            <div class="skill-bar"><i style="width:95%"></i></div>
+          </div>
+          <div>
+            <div class="skill-row__head"><span>PHP 8 &amp; Bases de Datos MySQL</span><span>90%</span></div>
+            <div class="skill-bar"><i style="width:90%"></i></div>
+          </div>
+          <div>
+            <div class="skill-row__head"><span>Node.js · Discord.js · Express API</span><span>88%</span></div>
+            <div class="skill-bar"><i style="width:88%"></i></div>
+          </div>
+          <div>
+            <div class="skill-row__head"><span>Integración IA (Google Gemini)</span><span>85%</span></div>
+            <div class="skill-bar"><i style="width:85%"></i></div>
+          </div>
+          <div>
+            <div class="skill-row__head"><span>Telemetría LFS InSim &amp; WebSockets</span><span>82%</span></div>
+            <div class="skill-bar"><i style="width:82%"></i></div>
+          </div>
+          <div>
+            <div class="skill-row__head"><span>Diseño Gráfico &amp; Branding</span><span>85%</span></div>
+            <div class="skill-bar"><i style="width:85%"></i></div>
+          </div>
+        </div>
       </div>
     </div>
-  </dialog>
+  </section>
 
-  <!-- FOOTER -->
-  <footer class="reveal">
-    <span>© <span id="year">2026</span> Juanfer · <span class="mono">Design &amp; Programming · GTLS</span></span>
-    <button class="to-top" type="button" aria-label="Volver arriba"><svg><use href="#i-up"/></svg>Arriba</button>
+  <!-- 03 · ARQUITECTURA Y STACK INTERACTIVO -->
+  <section id="stack" class="reveal">
+    <div class="sec-head">
+      <div>
+        <div class="sec-head__kicker">03 // Bajo el capó</div>
+        <h2>Stack &amp; Arquitectura</h2>
+      </div>
+      <p>Explora las capas técnicas de mis proyectos</p>
+    </div>
+
+    <div class="glass stack-panel">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" onclick="cambiarTab('web', this)">🌐 Web &amp; Seguridad</button>
+        <button type="button" class="tab-btn" onclick="cambiarTab('bot', this)">🤖 Bot, IA &amp; API</button>
+        <button type="button" class="tab-btn" onclick="cambiarTab('sim', this)">🏎️ SimRacing &amp; UI</button>
+      </div>
+
+      <div class="tab-content active" id="tab-web">
+        <div class="stack-item">
+          <strong>Panel FIA Modular</strong>
+          <p>Arquitectura dividida en módulos dedicados para pilotos, equipos, resultados, qualy, sanciones y Salón de la Fama.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Seguridad CSRF + 2FA</strong>
+          <p>Tokens por sesión en acciones destructivas (`POST`) y códigos temporales de 6 dígitos enviados por MD de Discord.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Respaldos SQL UTF8MB4</strong>
+          <p>Exportación completa de estructura y datos de MySQL con limpieza automática de copias antiguas.</p>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-bot">
+        <div class="stack-item">
+          <strong>Motor Gemini con Contexto</strong>
+          <p>Lectura en tiempo real de MySQL, plantillas de equipos (titulares y reservas), reglamento y páginas web.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Puente Express ↔ PHP</strong>
+          <p>Endpoints internos para estado en vivo, refresco manual de memoria IA, avisos de sanciones y respuestas MD.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Anti-Crash &amp; Logs</strong>
+          <p>Registro automático de encendidos, caídas y mensajes directos en MySQL visibles desde <code>panel_bot.php</code>.</p>
+        </div>
+      </div>
+
+      <div class="tab-content" id="tab-sim">
+        <div class="stack-item">
+          <strong>Telemetría LFS InSim</strong>
+          <p>Conexión TCP directa con el servidor de Live for Speed para Live Timing, mapa del circuito y vueltas rápidas.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Liquid Glass Design</strong>
+          <p>Interfaces con transparencias, desenfoques optimizados y soporte completo de tema claro/oscuro persistente.</p>
+        </div>
+        <div class="stack-item">
+          <strong>Automatización de Liga</strong>
+          <p>Check-in interactivo de parrilla, crónicas post-carrera con IA y recordatorios programados de cada ronda.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · CONTACTO -->
+  <section id="contacto" class="reveal">
+    <div class="glass contact-box">
+      <div>
+        <h3>¿Hablamos de un proyecto?</h3>
+        <p>Disponible para desarrollo web, bots de Discord, automatización de ligas de SimRacing y diseño digital.</p>
+      </div>
+      <div class="social-grid">
+        <a class="social-pill" data-link="gtlsWeb" target="_blank" rel="noopener">🌐 Portal GTLS</a>
+        <a class="social-pill" data-link="github" target="_blank" rel="noopener">💻 GitHub</a>
+        <a class="social-pill" data-link="discord" target="_blank" rel="noopener">💬 Discord</a>
+        <a class="social-pill" data-link="youtube" target="_blank" rel="noopener">▶️ YouTube</a>
+        <a class="social-pill" data-link="instagram" target="_blank" rel="noopener">📸 Instagram</a>
+        <a class="social-pill" data-link="email">✉️ Email</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> Juanfer Design &amp; Programming</span>
+    <span class="mono">GTLS v5 "Mónaco" · Full-Stack &amp; SimRacing</span>
   </footer>
 </main>
 
 <script>
 /* ==========================================================================
-   CONFIG — Edita tus links aquí. Si dejas uno vacío (""), se oculta solo.
+   CONFIGURACIÓN DE ENLACES (si dejas uno vacío "", el botón se oculta solo)
    ========================================================================== */
 const LINKS = {
   gtlsWeb:    "https://gtlatamseries.alwaysdata.net/",
   liveTiming: "https://gtlatamseries.alwaysdata.net/livetiming.php",
   unleashed:  "https://gtlatamseries.alwaysdata.net/perfil_equipo.php?equipo=Unleashed%20Club%20Racing",
-  discord:    "", // Pega aquí la invitación de tu servidor de Discord
-  github:     "", // Ej: "https://github.com/tu-usuario"
+  github:     "https://github.com/juanfergr5",
+  discord:    "", // Pega aquí tu invitación de Discord
   youtube:    "", // Ej: "https://www.youtube.com/@tu-canal"
   instagram:  "", // Ej: "https://www.instagram.com/tu-usuario"
   email:      ""  // Ej: "contacto@tudominio.com"
 };
 
-(function () {
-  document.querySelectorAll('[data-link]').forEach(el => {
-    const key = el.dataset.link;
-    let url = LINKS[key];
-    if (!url) { el.remove(); return; }
-    if (key === 'email') {
-      url = 'mailto:' + url;
-      const l = el.querySelector('[data-text="emailLabel"]');
-      if (l) l.textContent = LINKS.email;
-    }
-    el.href = url;
-  });
+document.querySelectorAll('[data-link]').forEach(el => {
+  const key = el.dataset.link;
+  let url = LINKS[key];
+  if (!url) { el.remove(); return; }
+  if (key === 'email') url = 'mailto:' + url;
+  el.href = url;
+});
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = new Date().getFullYear();
 
-  const items = [...document.querySelectorAll('.reveal')];
-  items.forEach(el => {
-    const sibs = [...el.parentElement.children].filter(c => c.classList.contains('reveal'));
-    el.style.setProperty('--i', sibs.indexOf(el));
-  });
+// Tema Claro / Oscuro
+function aplicarTema(isLight) {
+  document.body.classList.toggle('light-mode', isLight);
+  const btn = document.getElementById('themeBtn');
+  if (btn) btn.textContent = isLight ? '🌙' : '☀️';
+}
+function toggleTheme() {
+  const isLight = !document.body.classList.contains('light-mode');
+  try { localStorage.setItem('jf_theme', isLight ? 'light' : 'dark'); } catch (_) {}
+  aplicarTema(isLight);
+}
+window.addEventListener('DOMContentLoaded', () => {
+  try { aplicarTema(localStorage.getItem('jf_theme') === 'light'); } catch (_) {}
+});
 
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach(el => el.classList.add('in'));
-  } else {
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(el => io.observe(el));
-  }
+// Pestañas de Arquitectura
+function cambiarTab(id, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
 
-  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-    document.querySelectorAll('[data-spot]').forEach(card => {
-      card.addEventListener('pointermove', e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      });
+// Animación de entrada
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  }
-
-  document.querySelectorAll('[data-open]').forEach(btn => {
-    const dlg = document.getElementById(btn.dataset.open);
-    if (!dlg || !dlg.showModal) return;
-    btn.addEventListener('click', () => dlg.showModal());
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  });
-
-  const story = document.querySelector('.story');
-  if (story) {
-    const body = story.querySelector('.story__body');
-    const btn = story.querySelector('.story__toggle');
-    const label = btn.querySelector('span');
-    btn.addEventListener('click', () => {
-      const open = !story.classList.contains('is-open');
-      story.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', open);
-      label.textContent = open ? 'Mostrar menos' : 'Leer recorrido completo';
-      body.style.maxHeight = open ? body.scrollHeight + 'px' : '';
-      if (!open) story.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    });
-    addEventListener('resize', () => { if (story.classList.contains('is-open')) body.style.maxHeight = body.scrollHeight + 'px'; });
-  }
-
-  document.querySelector('.to-top').addEventListener('click', () =>
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
-})();
+  }, { threshold: 0.1 });
+  items.forEach(el => io.observe(el));
+} else {
+  items.forEach(el => el.classList.add('in'));
+}
 </script>
 </body>
 </html>

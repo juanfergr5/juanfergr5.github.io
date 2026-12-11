@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#03050a">
 <meta property="og:title" content="Juanfer · Design, Programming & SimRacing">
 <meta property="og:description" content="Portafolio técnico de Juanfer: Portal Web GTLS, Bots de Discord con IA, Telemetría LFS InSim y Formación Académica.">
-<link rel="icon" type="image/png" href="https://gtlatamseries.alwaysdata.net/imagenes/GTLS_Logo-removebg-preview.png">
+<link rel="icon" type="image/png" href="https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -37,6 +37,7 @@
   --red:          #ff003c;
   --gold:         #ffcf00;
   --green:        #00ff73;
+  --discord:      #5865F2;
 
   --dot-color:    rgba(0, 234, 255, 0.08);
   --shadow:       inset 0 1px 0 rgba(255,255,255,0.16), 0 24px 54px rgba(0,0,0,0.55);
@@ -120,6 +121,13 @@ body.light-mode .orb { opacity: .16; mix-blend-mode: normal; }
   display: flex; align-items: center; gap: 10px;
   font: 900 20px/1 var(--font-display); text-transform: uppercase; letter-spacing: 1px;
 }
+.brand__logo {
+  height: 30px; width: auto; object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(0, 234, 255, 0.35));
+}
+body.light-mode .brand__logo {
+  filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.2));
+}
 .brand__tag {
   font: 700 11px/1 var(--font-mono); padding: 4px 8px; border-radius: 999px;
   background: rgba(0, 234, 255, 0.12); color: var(--accent); border: 1px solid var(--border);
@@ -199,9 +207,9 @@ body.light-mode .glass {
 
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
 .btn {
-  display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 22px; border-radius: 14px;
   font: 800 14px/1 var(--font-display); text-transform: uppercase; letter-spacing: .8px;
-  transition: transform .22s var(--ease), box-shadow .22s, border-color .22s; cursor: pointer;
+  transition: transform .22s var(--ease), box-shadow .22s, border-color .22s, background-color .22s; cursor: pointer;
 }
 .btn--primary {
   background: linear-gradient(135deg, var(--blue), var(--accent)); color: #021218;
@@ -211,6 +219,17 @@ body.light-mode .glass {
 .btn--outline { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
 .btn--outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
 
+.btn--discord {
+  background: rgba(88, 101, 242, 0.16);
+  border: 1px solid rgba(88, 101, 242, 0.55);
+  color: #c7d2fe;
+}
+body.light-mode .btn--discord { color: #4338ca; background: rgba(88, 101, 242, 0.12); }
+.btn--discord:hover {
+  background: var(--discord); border-color: var(--discord); color: #ffffff;
+  transform: translateY(-2px); box-shadow: 0 10px 26px rgba(88, 101, 242, 0.42);
+}
+
 /* Ficha derecha (ID Card Racing / Dev) */
 .id-card { padding: 28px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden; }
 .id-card::after {
@@ -219,12 +238,12 @@ body.light-mode .glass {
 }
 .id-card__top { display: flex; align-items: center; gap: 16px; }
 .avatar-box {
-  width: 78px; height: 78px; border-radius: 20px; overflow: hidden; flex-shrink: 0;
+  width: 82px; height: 82px; border-radius: 20px; overflow: hidden; flex-shrink: 0; padding: 7px;
   border: 2px solid var(--accent); background: linear-gradient(135deg, #0b192c, #04070e);
   display: grid; place-items: center; font: 900 28px var(--font-display); color: var(--accent);
   box-shadow: 0 0 24px rgba(0, 234, 255, 0.25);
 }
-.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
+.avatar-box img { width: 100%; height: 100%; object-fit: contain; }
 .id-card__name { font: 900 22px/1.1 var(--font-display); text-transform: uppercase; margin: 0; }
 .id-card__sub { font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); margin: 4px 0 0; }
 
@@ -287,6 +306,13 @@ body.light-mode .glass {
 .edu-item.gold .edu-meta { color: var(--gold); }
 .edu-item h3 { margin: 0 0 6px; font: 800 19px/1.2 var(--font-display); text-transform: uppercase; }
 .edu-item p { margin: 0; font-size: 14px; color: var(--text-muted); }
+.edu-item strong { color: var(--text); }
+
+.edu-discord-box {
+  margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border-soft);
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.edu-discord-box span { font-size: 13px; color: var(--text-muted); }
 
 /* Barras de dominio técnico */
 .skills-list { display: flex; flex-direction: column; gap: 14px; }
@@ -328,6 +354,10 @@ body.light-mode .glass {
 .contact-box {
   padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
 }
+.contact-brand-logo {
+  height: 44px; width: auto; object-fit: contain; margin-bottom: 12px;
+  filter: drop-shadow(0 0 12px rgba(0, 234, 255, 0.28));
+}
 .contact-box h3 { margin: 0 0 6px; font: 900 28px/1.1 var(--font-display); text-transform: uppercase; }
 .contact-box p { margin: 0; color: var(--text-muted); max-width: 52ch; }
 .social-grid { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -345,6 +375,16 @@ footer {
   font-size: 13px; color: var(--text-dim);
 }
 footer .mono { font-family: var(--font-mono); font-size: 12px; }
+
+/* Toast de copiado */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+  padding: 12px 20px; border-radius: 999px; background: var(--nav-bg); color: var(--text);
+  border: 1px solid var(--accent); font: 700 13px var(--font-body);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.55); opacity: 0; pointer-events: none;
+  transition: opacity .25s, transform .25s; z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* Animación sutil de entrada */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
@@ -374,7 +414,8 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
 <div class="nav-wrap">
   <nav class="nav">
     <a href="#top" class="brand">
-      Juanfer <span class="brand__tag">DEV · #05</span>
+      <img src="https://gtlatamseries.alwaysdata.net/imagenes/Juanfer_Logotipo.png" alt="Juanfer" class="brand__logo" onerror="this.replaceWith(document.createTextNode('JUANFER'))">
+      <span class="brand__tag">DEV · #05</span>
     </a>
     <ul class="nav__links">
       <li><a href="#proyectos">Proyectos</a></li>
@@ -411,7 +452,7 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
     <aside class="glass id-card">
       <div class="id-card__top">
         <div class="avatar-box">
-          <img src="avatar.jpg" alt="Juanfer" onerror="this.remove(); this.parentElement.textContent='JF';">
+          <img src="https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.png" alt="JF Logotipo" onerror="this.remove(); this.parentElement.textContent='JF';">
         </div>
         <div>
           <h2 class="id-card__name">Juanfer Johnson</h2>
@@ -519,7 +560,7 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
     </div>
   </section>
 
-  <!-- 02 · ESTUDIOS Y FORMACIÓN (ESTILO JUANFER.PHP) -->
+  <!-- 02 · ESTUDIOS Y FORMACIÓN -->
   <section id="estudios" class="reveal">
     <div class="sec-head">
       <div>
@@ -530,16 +571,14 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
     </div>
 
     <div class="edu-grid">
-      <!-- Columna izquierda: Trayectoria educativa (edita los textos entre comentarios con tus datos exactos) -->
       <div class="glass edu-card">
         <div class="edu-item">
           <div class="edu-meta">
-            <span>🎓 FORMACIÓN ACADÉMICA</span>
-            <span>EN CURSO</span>
+            <span>🎓 CARRERA UNIVERSITARIA</span>
+            <span>8° SEMESTRE · EN CURSO</span>
           </div>
-          <!-- Edita aquí el nombre de tu carrera / preparatoria / universidad -->
-          <h3>Ingeniería / Sistemas Computacionales</h3>
-          <p>Formación enfocada en lógica de programación, estructuras de datos, bases de datos relacionales, redes y arquitectura de software aplicada a proyectos reales.</p>
+          <h3>Sistemas Computacionales y Administrativos</h3>
+          <p>Cursando el <strong>Octavo Semestre</strong> en la Carrera de <strong>Sistemas Computacionales y Administrativos</strong>, con visión en la <strong>Maestría en Marketing Publicitario</strong>.</p>
         </div>
 
         <div class="edu-item blue">
@@ -548,16 +587,24 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
             <span>FULL-STACK &amp; IA</span>
           </div>
           <h3>Desarrollo Web, APIs &amp; Automatización</h3>
-          <p>Aprendizaje continuo mediante despliegue en producción: servidores PHP/MySQL, servicios Node.js en Linux (AlwaysData), integración de modelos de Inteligencia Artificial y seguridad web (CSRF/2FA).</p>
+          <p>Despliegue en producción de servidores PHP/MySQL, servicios Node.js en Linux (AlwaysData), integración de modelos de Inteligencia Artificial y seguridad web (CSRF/2FA).</p>
         </div>
 
         <div class="edu-item gold">
           <div class="edu-meta">
-            <span>🎨 DISEÑO DIGITAL</span>
+            <span>🎨 VISIÓN CREATIVA &amp; MARKETING</span>
             <span>UI / UX &amp; BRANDING</span>
           </div>
-          <h3>Diseño de Interfaces &amp; Identidad Visual</h3>
-          <p>Creación de sistemas de diseño modernos (Liquid Glass, modo claro/oscuro, animaciones CSS puras) e identidad gráfica para ligas y escuderías de SimRacing.</p>
+          <h3>Diseño de Interfaces &amp; Estrategia Publicitaria</h3>
+          <p>Combinación de tecnología, diseño digital (Liquid Glass, identidad visual para ligas y escuderías) y enfoque estratégico orientado a posicionamiento y marketing.</p>
+        </div>
+
+        <div class="edu-discord-box">
+          <span>¿Quieres colaborar o hablar sobre un proyecto?</span>
+          <a class="btn btn--discord" data-discord-profile target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.7.1 18.2a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.8zM8 15.4c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>
+            Perfil de Discord · mrjuanfer
+          </a>
         </div>
       </div>
 
@@ -590,7 +637,7 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
             <div class="skill-bar"><i style="width:82%"></i></div>
           </div>
           <div>
-            <div class="skill-row__head"><span>Diseño Gráfico &amp; Branding</span><span>85%</span></div>
+            <div class="skill-row__head"><span>Diseño Gráfico &amp; Marketing Digital</span><span>85%</span></div>
             <div class="skill-bar"><i style="width:85%"></i></div>
           </div>
         </div>
@@ -622,7 +669,7 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
         </div>
         <div class="stack-item">
           <strong>Seguridad CSRF + 2FA</strong>
-          <p>Tokens por sesión en acciones destructivas (`POST`) y códigos temporales de 6 dígitos enviados por MD de Discord.</p>
+          <p>Tokens por sesión en acciones destructivas (POST) y códigos temporales de 6 dígitos enviados por MD de Discord.</p>
         </div>
         <div class="stack-item">
           <strong>Respaldos SQL UTF8MB4</strong>
@@ -666,13 +713,14 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
   <section id="contacto" class="reveal">
     <div class="glass contact-box">
       <div>
+        <img src="https://gtlatamseries.alwaysdata.net/imagenes/Juanfer_Logotipo.png" alt="Juanfer Design & Programming" class="contact-brand-logo" onerror="this.remove()">
         <h3>¿Hablamos de un proyecto?</h3>
         <p>Disponible para desarrollo web, bots de Discord, automatización de ligas de SimRacing y diseño digital.</p>
       </div>
       <div class="social-grid">
         <a class="social-pill" data-link="gtlsWeb" target="_blank" rel="noopener">🌐 Portal GTLS</a>
         <a class="social-pill" data-link="github" target="_blank" rel="noopener">💻 GitHub</a>
-        <a class="social-pill" data-link="discord" target="_blank" rel="noopener">💬 Discord</a>
+        <a class="social-pill" data-discord-profile target="_blank" rel="noopener">💬 Discord (mrjuanfer)</a>
         <a class="social-pill" data-link="youtube" target="_blank" rel="noopener">▶️ YouTube</a>
         <a class="social-pill" data-link="instagram" target="_blank" rel="noopener">📸 Instagram</a>
         <a class="social-pill" data-link="email">✉️ Email</a>
@@ -686,20 +734,31 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
   </footer>
 </main>
 
+<div class="toast" id="toastMsg"></div>
+
 <script>
 /* ==========================================================================
-   CONFIGURACIÓN DE ENLACES (si dejas uno vacío "", el botón se oculta solo)
+   CONFIGURACIÓN DE ENLACES
+   Reemplaza TU_DISCORD_ID por tu ID numérico de Discord (ej: 123456789012345678)
    ========================================================================== */
 const LINKS = {
-  gtlsWeb:    "https://gtlatamseries.alwaysdata.net/",
-  liveTiming: "https://gtlatamseries.alwaysdata.net/livetiming.php",
-  unleashed:  "https://gtlatamseries.alwaysdata.net/perfil_equipo.php?equipo=Unleashed%20Club%20Racing",
-  github:     "https://github.com/juanfergr5",
-  discord:    "", // Pega aquí tu invitación de Discord
-  youtube:    "", // Ej: "https://www.youtube.com/@tu-canal"
-  instagram:  "", // Ej: "https://www.instagram.com/tu-usuario"
-  email:      ""  // Ej: "contacto@tudominio.com"
+  gtlsWeb:        "https://gtlatamseries.alwaysdata.net/",
+  liveTiming:     "https://gtlatamseries.alwaysdata.net/livetiming.php",
+  unleashed:      "https://gtlatamseries.alwaysdata.net/perfil_equipo.php?equipo=Unleashed%20Club%20Racing",
+  github:         "https://github.com/juanfergr5",
+  discordProfile: "https://discord.com/users/TU_DISCORD_ID",
+  discordUser:    "mrjuanfer",
+  youtube:        "", // Ej: "https://www.youtube.com/@tu-canal"
+  instagram:      "", // Ej: "https://www.instagram.com/tu-usuario"
+  email:          ""  // Ej: "contacto@tudominio.com"
 };
+
+function mostrarToast(texto) {
+  const t = document.getElementById('toastMsg');
+  t.textContent = texto;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
 
 document.querySelectorAll('[data-link]').forEach(el => {
   const key = el.dataset.link;
@@ -707,6 +766,23 @@ document.querySelectorAll('[data-link]').forEach(el => {
   if (!url) { el.remove(); return; }
   if (key === 'email') url = 'mailto:' + url;
   el.href = url;
+});
+
+// Botones de perfil de Discord (abre perfil si pusiste tu ID; si no, copia tu usuario)
+document.querySelectorAll('[data-discord-profile]').forEach(el => {
+  const hasRealId = LINKS.discordProfile && !LINKS.discordProfile.includes('TU_DISCORD_ID');
+  if (hasRealId) {
+    el.href = LINKS.discordProfile;
+  } else {
+    el.href = "https://discord.com/app";
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(LINKS.discordUser).catch(() => {});
+      }
+      mostrarToast(`✅ Usuario de Discord copiado: ${LINKS.discordUser}`);
+    });
+  }
 });
 
 document.getElementById('year').textContent = new Date().getFullYear();

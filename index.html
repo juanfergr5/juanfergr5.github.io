@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#03050a">
 <meta property="og:title" content="Juanfer · Design, Programming & SimRacing">
 <meta property="og:description" content="Portafolio técnico de Juanfer: Portal Web GTLS, Bots de Discord con IA, Telemetría LFS InSim y Formación Académica.">
-<link rel="icon" type="image/png" href="https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.png">
+<link rel="icon" type="image/jpeg" href="JF_Logotipo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rajdhani:wght@600;700;800;900&display=swap" rel="stylesheet">
@@ -238,12 +238,12 @@ body.light-mode .btn--discord { color: #4338ca; background: rgba(88, 101, 242, 0
 }
 .id-card__top { display: flex; align-items: center; gap: 16px; }
 .avatar-box {
-  width: 82px; height: 82px; border-radius: 20px; overflow: hidden; flex-shrink: 0; padding: 7px;
-  border: 2px solid var(--accent); background: linear-gradient(135deg, #0b192c, #04070e);
+  width: 84px; height: 84px; border-radius: 20px; overflow: hidden; flex-shrink: 0; padding: 0;
+  border: 2px solid var(--accent); background: #08111c;
   display: grid; place-items: center; font: 900 28px var(--font-display); color: var(--accent);
-  box-shadow: 0 0 24px rgba(0, 234, 255, 0.25);
+  box-shadow: 0 0 24px rgba(0, 234, 255, 0.28);
 }
-.avatar-box img { width: 100%; height: 100%; object-fit: contain; }
+.avatar-box img { width: 100%; height: 100%; object-fit: cover; }
 .id-card__name { font: 900 22px/1.1 var(--font-display); text-transform: uppercase; margin: 0; }
 .id-card__sub { font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); margin: 4px 0 0; }
 
@@ -289,7 +289,7 @@ body.light-mode .btn--discord { color: #4338ca; background: rgba(88, 101, 242, 0
 .proj-link:hover { text-decoration: underline; }
 
 /* ==========================================================================
-   7. ESTUDIOS Y FORMACIÓN (ESTILO JUANFER.PHP)
+   7. ESTUDIOS Y FORMACIÓN
    ========================================================================== */
 .edu-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
 .edu-card { padding: 28px; display: flex; flex-direction: column; gap: 18px; }
@@ -451,8 +451,8 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
     <!-- Ficha Técnica Personal -->
     <aside class="glass id-card">
       <div class="id-card__top">
-        <div class="avatar-box">
-          <img src="https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.png" alt="JF Logotipo" onerror="this.remove(); this.parentElement.textContent='JF';">
+        <div class="avatar-box" id="avatarBox">
+          <img id="avatarImg" src="JF_Logotipo.jpg" alt="JF Logotipo">
         </div>
         <div>
           <h2 class="id-card__name">Juanfer Johnson</h2>
@@ -738,6 +738,28 @@ footer .mono { font-family: var(--font-mono); font-size: 12px; }
 
 <script>
 /* ==========================================================================
+   RESPALDO AUTOMÁTICO DEL AVATAR (Local en GitHub -> AlwaysData -> Texto JF)
+   ========================================================================== */
+const AVATAR_FUENTES = [
+  "JF_Logotipo.jpg",
+  "https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.jpg",
+  "https://gtlatamseries.alwaysdata.net/imagenes/JF_Logotipo.png"
+];
+let avatarIdx = 0;
+const avatarImg = document.getElementById('avatarImg');
+if (avatarImg) {
+  avatarImg.addEventListener('error', () => {
+    avatarIdx++;
+    if (avatarIdx < AVATAR_FUENTES.length) {
+      avatarImg.src = AVATAR_FUENTES[avatarIdx];
+    } else {
+      const box = document.getElementById('avatarBox');
+      if (box) box.textContent = 'JF';
+    }
+  });
+}
+
+/* ==========================================================================
    CONFIGURACIÓN DE ENLACES
    Reemplaza TU_DISCORD_ID por tu ID numérico de Discord (ej: 123456789012345678)
    ========================================================================== */
@@ -768,7 +790,6 @@ document.querySelectorAll('[data-link]').forEach(el => {
   el.href = url;
 });
 
-// Botones de perfil de Discord (abre perfil si pusiste tu ID; si no, copia tu usuario)
 document.querySelectorAll('[data-discord-profile]').forEach(el => {
   const hasRealId = LINKS.discordProfile && !LINKS.discordProfile.includes('TU_DISCORD_ID');
   if (hasRealId) {
